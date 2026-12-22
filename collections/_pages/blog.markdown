@@ -6,8 +6,7 @@ permalink: /blog/
 ---
 
 <div class="archive">
-  {% assign year = "now" | date: "%Y" %}
-  <h2 class="archive-year">{{ year }}</h2>
+  {% assign year = "" %}
   {% for post in site.posts %}
     {% assign post_year = post.date | date: "%Y" %}
     {% if year != post_year %}

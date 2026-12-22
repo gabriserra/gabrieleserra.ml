@@ -5,130 +5,137 @@ title: Gabriele Serra's Webpage
 
 <div class="home">
   <div class="home-wrapper">
-    <h1>Gabriele Serra</h1>
-    <hr>
+    <header class="profile-header">
+      <div>
+        <p class="page-eyebrow">Principal software engineer &amp; co-founder</p>
+        <h1>Gabriele Serra</h1>
+        <p class="profile-lead">I build technology for safer systems and help bring it into production.</p>
+        <p>At <a href="https://accelerat.eu/">Accelerat</a>, I lead core technology development and work with customers and partners across Europe, Asia, and the US.</p>
+        <nav class="profile-actions" aria-label="Explore">
+          <a href="#work">Explore my work</a>
+          <a href="{{ '/events/' | relative_url }}">Meet me</a>
+          <a href="#contact">Get in touch</a>
+        </nav>
+      </div>
+      <figure class="profile-photo">
+        <img src="{{ '/assets/img/photos/roscon-demo.webp' | relative_url }}" alt="Gabriele Serra beside a technology demonstration at ROSCon Odense">
+        <figcaption>Me with AMD @ ROSCon Global 2024 (Odense)</figcaption>
+      </figure>
+    </header>
 
-    <p>
-      <ul style="list-style-type: square;">
-        <li><a href="https://accelerat.eu/">R&D Engineer @ Accelerat</a></li>
-        <li><a href="https://www.santannapisa.it/en/gabriele-serra">Professional Affiliate @ Scuola Superiore Sant'Anna</a> </li>
-        <li>Qualified software engineer</li>
+    <section aria-labelledby="impact">
+      <h2 id="impact">Selected impact</h2>
+      <ul class="impact-list">
+        <li><strong>ISO26262 ASIL D</strong><span>Accelerat's core technology certified by TÜV Rheinland in 2026</span></li>
+        <li><strong>3 years</strong><span>Accelerat brought its technology from research to production in three years</span></li>
+        <li><strong>~€1.3M</strong><span>Raised by Accelerat</span></li>
+        <li><strong>€150K ARR</strong><span>Reached by DeliveryAggregator in three years without VCs</span></li>
+        <li><strong>IEEE Top 30</strong><span>Recognized among <a href="https://www.computer.org/publications/tech-news/insider-membership-news/top-30-serra">Computing's early-career professionals</a> in 2025</span></li>
       </ul>
-    </p>
+      <p class="impact-more">More stories and recognition in <a href="{{ '/moments/' | relative_url }}">Moments</a>.</p>
+    </section>
 
-    <h2 id="tldr">TL;DR</h2>
-    <div class="window">
-      <div class="title-bar">
-        <div class="title-bar-text">
-          Contacts.exe
-        </div>
+    <section class="work-stories" aria-labelledby="work">
+      <h2 id="work">Selected work</h2>
+      <article>
+        <h3>Accelerat: from research to production</h3>
+        <p>Safety-critical systems need technology that works under demanding real-time and certification requirements. I co-founded Accelerat and lead development of our core technology, working with customers and partners on multinational projects. The team brought the technology into production within three years and obtained ASIL D certification from TÜV Rheinland in 2026.</p>
+        <a href="https://accelerat.eu/">About Accelerat</a>
+      </article>
+      <article>
+        <h3>DeliveryAggregator: building without venture capital</h3>
+        <p>As co-founder and CTO of a last-mile logistics company, I led development of our embedded and mobile systems. We grew to €150K in annual recurring revenue in three years without venture capital and sold our intellectual property in 2023.</p>
+        <a href="https://landing.deliveryaggregator.com/">About DeliveryAggregator</a>
+      </article>
+      <article>
+        <h3>Research for safer, more secure systems</h3>
+        <p>My research explores how hardware and software can work together to improve safety and security. As part of that work, I co-authored a <a href="https://doi.org/10.1109/RTAS65571.2025.00035">design flow for securely isolating FPGA bus transactions</a> and research on <a href="https://doi.org/10.1145/3716550.3725155">safety in deep-learning autonomous systems</a>.</p>
+        <a href="{{ '/publications/' | relative_url }}">Explore my publications</a>
+      </article>
+      <p>See also my <a href="{{ '/projects/' | relative_url }}">open-source projects and 3D designs</a>.</p>
+    </section>
 
-        <div class="title-bar-controls">
-          <button aria-label="Minimize"></button>
-          <button aria-label="Maximize"></button>
-          <button aria-label="Close"></button>
-        </div>
-      </div>
-      <div class="window-body">
-        <div class="window-container">
-          <img src="{{ "/assets/img/envelope_open.png" | relative_url }}">
-          <p>Keep in touch.</p>
-        </div>
-        <section class="field-row">
-          <button><a href="https://www.linkedin.com/in/gabriele-serra/">Linkedin</a></button>
-          <button><a href="https://github.com/gabriserra">Github</a></button>
-          <button><a href="maito:gabriele_serra@hotmail.it">Email</a></button>
-        </section>
-      </div>
-    </div>
-
-    <h2 id="intro">Introducing myself</h2>
+    <h2 id="intro">About</h2>
     <p>
-      I am an R&D Engineer in the safety and security Team at 
-      <a href="https://accelerat.eu/">Accelerat</a>, a spin-off company of the 
-      Scuola Superiore Sant'Anna of Pisa, where I held a Postdoctoral position.
+      I co-founded <a href="https://accelerat.eu/">Accelerat</a>, a spin-off of
+      Scuola Superiore Sant'Anna in Pisa, during the final stretch of my PhD. My
+      work focuses on kernels, firmware, and hypervisors for safety-critical
+      real-time systems, using hardware virtualization, cryptographic
+      accelerators, and hardware/software co-design to improve safety and
+      security.
     </p>
     <p>
-      My duties include the design and implementation of system software (kernel, 
-      firmware, hypervisors) for real-time safety-critical systems, taking advantage 
-      of modern SoCs features (crypto core, virtualization, hw-sw codesign) to 
-      enhance the safety and security of the entire system.
-    </p>
-    <h2 id="intro">Bio</h2>
-    <p>
-      In October 2023, I received a PhD in Emerging Digital Technologies for
-      Embedded Systems at the <a href="https://retis.santannapisa.it/"></a>Real-Time 
-      Systems</a> (ReTiS) Laboratory of the<a href="https://www.santannapisa.it/en">
-      Scuola Superiore Sant'Anna</a>, where I was an industrial PhD Student working 
-      under the supervision of <a href="http://retis.sssup.it/~giorgio/"> Prof. 
-      Giorgio Buttazzo</a> and <a href="https://retis.sssup.it/~a.biondi/">Prof. 
-      Alessandro Biondi</a>.
+      I am an IEEE Member and an <a href="https://www.santannapisa.it/en/gabriele-serra">affiliate researcher</a> at Scuola
+      Superiore Sant'Anna, where I earned my PhD in Emerging Digital
+      Technologies for Embedded Systems in October 2023. I was part of the
+      Real-Time Systems (<a href="https://retis.santannapisa.it/">ReTiS</a>)
+      Laboratory, working under the supervision of
+      <a href="http://retis.sssup.it/~giorgio/">Prof. Giorgio Buttazzo</a> and
+      <a href="https://retis.sssup.it/~a.biondi/">Prof. Alessandro Biondi</a>.
+      During my PhD and postdoctoral research, I published more than 10 papers,
+      primarily on the security implications of memory management and on
+      hardware/software co-design for safety and security.
     </p>
     <p>
-      In June 2019, I received a Master's degree in Embedded Computing Systems,
-      a course offered jointly by Università di Pisa & Scuola Superiore Sant'Anna.
-      I graduated <em>cum laude</em> with a thesis on IPC mechanisms and exception 
-      handling for an RT safety-critical kernel,</a> sponsored by 
-      <a href="http://www.rfi.it/">Rete Ferroviaria Italiana</a>.
+      In 2022, I spent six months as a visiting doctoral researcher in
+      <a href="https://sra.uni-hannover.de/">Prof. Daniel Lohmann's Systems
+      Research and Architecture group</a> at Leibniz Universität Hannover.
     </p>
     <p>
-      In 2022, I visited the <a href="https://sra.uni-hannover.de/">Systems 
-      Research and Architecture (SRA) </a> group at <a href="https://www.uni-hannover.de/en/">
-      Leibniz Universität </a> - Hannover (Germany), where I spent six months 
-      as a Doctoral Researcher in the group supervised by 
-      <a href="https://www.sra.uni-hannover.de/People/lohmann/">Prof. Daniel Lohmann</a>.
-    </p>
-
-    <p>
-      I have been a co-founder and CTO at 
-      <a href="https://landing.deliveryaggregator.com/">DeliveryAggregator</a>,
-      a company focused on last-mile logistics where I mainly led company
-      development strategy on embedded and mobile systems.
-    </p>
-    <p>
-      Further, since 2022, I have been a Research Engineer at <a href="https://accelerat.eu/">
-      Accelerat</a>, working on software solutions for safe, 
-      secure, and predictable cyber-physical systems.
+      I earned my master's in Embedded Computing Systems <em>cum laude</em> in
+      2019 through a joint program at Università di Pisa and Scuola Superiore
+      Sant'Anna. My thesis, sponsored by
+      <a href="http://www.rfi.it/">Rete Ferroviaria Italiana</a>, explored
+      inter-process communication and exception handling in a safety-critical
+      real-time kernel.
     </p>
 
     <h2 id="research">Research</h2>
 
-    <p>
-      My research is focused on Operating Systems and Virtualization for 
-      Real-Time Embedded Systems. Particularly I'm working on:
-      <ul class="inner-list">
-        <li>The role of virtualization in mixed-criticality systems </li>
-        <li>Improvement of programming models for managing safety/security requirements </li>
-        <li>Development of mechanism to avoid (or account) interference due to resource sharing</li>
-      </ul>
-    </p>
+    <p>My research is focused on operating systems and virtualization for real-time embedded systems, particularly:</p>
+    <ul class="inner-list">
+      <li>The role of virtualization in mixed-criticality systems</li>
+      <li>Improvement of programming models for managing safety/security requirements</li>
+      <li>Development of mechanisms to avoid (or account for) interference due to resource sharing</li>
+    </ul>
 
-    <p>
-      From the beginning of my career in the academic field, I served as: 
-      <ul class="inner-list">
-        <li>Web-chair of <a href="https://rage-workshop.github.io/2022/">2022</a> 
-            and <a href="https://rage-workshop.github.io/2023/">2023</a> RAGE Workshop</li>
-        <li>
-          Secondary reviewer for the following conferences and workshops: 
-          DSD (2023), ISORC (2022), RTAS (2022), EMSOFT (2022, 2021), RTCSA (2022), 
-          DAC (2021), WCFS(2021), ICCPS (2020), RTSS (2019), DETECT (2019)
-        </li>
-        <li>
-          Reviewer for International journals:
-          <ul>
-            <li><a href="https://www.sciencedirect.com/journal/microprocessors-and-microsystems">
-              Microprocessors and Microsystems: Embedded Hardware Design (MICPRO)</li>
-            <li><a href="https://www.springer.com/journal/11241/">
-              Real-Time Systems: The International Journal of Time-Critical Computing Systems (TIME)</li>
-            <li><a href="https://dl.acm.org/journal/tecs">
-              ACM Transactions on Embedded Computing Systems (TECS)</li>
-            <li><a href="https://www.sciencedirect.com/journal/journal-of-systems-architecture">
-              Journal of Systems Architecture: Embedded Software Design (JSA)</li>
-          </ul>
-          </a>
-        </li>
-      </ul>
-    </p>
+    <p>See my <a href="{{ '/publications/#academic-service' | relative_url }}">academic service</a> and publications.</p>
+
+    <section aria-labelledby="contact">
+      <h2 id="contact">Let's connect</h2>
+      <p>I work with customers, partners, and researchers on technology for safety-critical systems. You can also find me at <a href="{{ '/events/' | relative_url }}">events and visits</a>.</p>
+      <div class="window contacts-window">
+        <div class="title-bar">
+          <div class="title-bar-text">Contacts.exe</div>
+        </div>
+        <div class="window-body">
+          <div class="window-container">
+            <img src="{{ "/assets/img/envelope_open.png" | relative_url }}" alt="">
+            <p>Keep in touch.</p>
+          </div>
+          <nav class="contact-links" aria-label="Contact links">
+            <a href="https://www.linkedin.com/in/gabriele-serra/">LinkedIn</a>
+            <a href="https://github.com/gabriserra">GitHub</a>
+            <a href="mailto:gabriele_serra@hotmail.it">Email</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="where-it-started">
+      <h2 id="where-it-started">Where it started</h2>
+      <p>My interest in technology and building things began in high school. In 2012, my classmates and I took part in Junior Achievement's Impresa in Azione with 105 Industries. We won the <a href="https://giovanisi.it/post-magazine/impresa-in-azione-2012-ecco-gli-studenti-imprenditori-che-accederanno-alla-competizione-nazionale/">Tuscany prize for internationalization</a> and reached the national final. That year, I also attended Linux Day with high-school friends.</p>
+      <div class="origin-photos">
+        <figure>
+          <img src="{{ '/assets/img/photos/105-industries-2012.webp' | relative_url }}" alt="The 105 Industries team at the Impresa in Azione national final" loading="lazy">
+          <figcaption>105 Industries at the Impresa in Azione national final, 2012.</figcaption>
+        </figure>
+        <figure>
+          <img src="{{ '/assets/img/photos/linux-day-2012.webp' | relative_url }}" alt="Gabriele and his classmates with the Tux mascot at Linux Day" loading="lazy">
+          <figcaption>Linux Day 2012 with my high-school friends.</figcaption>
+        </figure>
+      </div>
+    </section>
 
     <h2 id="say-thanks">Say Thanks</h2>
 
@@ -143,20 +150,14 @@ title: Gabriele Serra's Webpage
       <div class="title-bar">
         <div class="title-bar-text">Thanks.exe</div>
 
-        <div class="title-bar-controls">
-          <button aria-label="Minimize"></button>
-          <button aria-label="Maximize"></button>
-          <button aria-label="Close"></button>
-        </div>
-
       </div>
       <div class="window-body">
         <div class="window-container">
-          <img src="{{ "/assets/img/database.png" | relative_url }}">
+          <img src="{{ "/assets/img/database.png" | relative_url }}" alt="">
           <p>Buy me a beer.</p>
         </div>
         <section class="field-row">
-          <button><a href="http://buymeacoff.ee/gabriserra" target="_blank">Cheers!</a></button>
+          <a href="http://buymeacoff.ee/gabriserra" target="_blank" rel="noopener">Cheers!</a>
         </section>
       </div>
     </div>
@@ -167,23 +168,14 @@ title: Gabriele Serra's Webpage
       <div class="title-bar">
         <div class="title-bar-text">cmd.exe</div>
 
-        <div class="title-bar-controls">
-          <button aria-label="Minimize"></button>
-          <button aria-label="Maximize"></button>
-          <button aria-label="Close"></button>
-        </div>
-
       </div>
       <div class="window-shell">
         <p>C:\Users\root>counters</p>
         <br>
-        <p class="shell-output">Volume of people in page</p>
+        <p class="shell-output">Site statistics</p>
         <br>
-        <!--
-        <p class="shell-output">2020-08-23 03:23 PM - &lt;ONLINE&gt; 15</p>
-        <p class="shell-output">2020-08-23 03:23 PM - &lt;TOTAL&nbsp;&gt; 35</p>
-        -->
-        <p class="shell-output">Currently not available.</p>
+        <p class="shell-output" id="counter-online">Online: unavailable</p>
+        <p class="shell-output" id="counter-pageviews">Page views: unavailable</p>
         <br>
         <p>C:\Users\root><span class="window-prompt">▬</span></p>
       </div>

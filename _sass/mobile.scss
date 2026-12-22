@@ -1,0 +1,10 @@
+@media (max-width: 630px) {
+  .form-content > aside {
+    flex: 0 0 120px;
+    min-height: 0;
+  }
+
+  .form-content > .post {
+    min-height: 0;
+  }
+}

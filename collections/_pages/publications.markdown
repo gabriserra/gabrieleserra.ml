@@ -21,116 +21,108 @@ title: Publications
 <p>
     Here below you can find a (per-year) summary of articles published on international conference/workshop proceedings
     and on international journals.
-    For each article, you can access the preprint version (gears icon) or the published one (padlock icon).
+    When available, you can access the preprint version or the published one.
+    See also my <a href="https://scholar.google.com/citations?user=5Fdp7lcAAAAJ&amp;hl=en">Google Scholar profile</a>.
 </p>
-
-<style>
-    span > a::after {
-        background-size: 15px 15px;
-        display: inline-block;
-        width: 15px;
-        height: 15px;
-        content:"";
-        transform: translateY(3px);
-    }
-    span > a.preprint::after {
-        background-image: url(/assets/img/gears-icon.png);
-    }
-    span > a.printed::after {
-        background-image: url(/assets/img/padlock-icon.png);
-    }
-    span > a.nominated::after {
-        background-image: url(/assets/img/nomination-icon.png);
-    }
-    span > a.awarded::after {
-        background-image: url(/assets/img/award-icon.png);
-    }
-</style>
 
 <ul class="tree-view">
     <li>List of publications</li>
-    {% assign year =  "now" | date: "%Y" %}
+    {% assign papers = pubs | where: "publication_type", "paper" %}
+    {% assign paper_years = papers | group_by_exp: "paper", "paper.date | date: '%Y'" %}
+    {% for year in paper_years %}
     <li>
         <details open="">
-            <summary>{{ year }}</summary>
+            <summary>{{ year.name }}</summary>
             <ul>
-            {% for pub in pubs %}
-                {% if pub.publication_type == "paper" %}
-                {% assign pub_year = pub.date | date: "%Y" %}
-                {% if year != pub_year %}
-                    {% assign year = pub_year %}
-            </ul>
-        </details>
-    </li>
-    <li>
-        <details open="">
-            <summary>{{ year }}</summary>
-            <ul>
-                {% endif %}
+            {% for pub in year.items %}
                 <li>
                     {{ pub.authors }}<br>
                     <span>
                         <b>{{ pub.title }}</b>
                         {% if pub.paper_link %}
-                        [<a class="preprint" href="{{ pub.paper_link }}" target="_blank"></a>]
+                        [<a class="preprint" href="{{ pub.paper_link }}" target="_blank" rel="noopener">Preprint</a>]
                         {% endif %}
                         {% if pub.doi %}
-                        [<a class="printed" href="{{ pub.doi }}" target="_blank"></a>]
+                        [<a class="printed" href="{{ pub.doi }}" target="_blank" rel="noopener">Published</a>]
+                        {% endif %}
+                        {% if pub.video_link %}
+                        [<a href="{{ pub.video_link | escape }}">Talk video</a>]
                         {% endif %}
                         {% if pub.award_candidate %}
-                        [<a class="nominated" href="{{ pub.award_candidate_link }}" target="_blank" alt="Best paper award candidate"></a>]
+                        [<a class="nominated" href="{{ pub.award_candidate_link }}" target="_blank" rel="noopener">Best paper candidate</a>]
                         {% endif %}
                         {% if pub.award %}
-                        [<a class="awarded" href="{{ pub.award_link }}" target="_blank" alt="Best paper award awarded"></a>]
+                        [<a class="awarded" href="{{ pub.award_link }}" target="_blank" rel="noopener">Best paper award</a>]
                         {% endif %}
                     </span>
                     <br>
                     {{ pub.publication_name }}
                 </li>
-                {% endif %}
             {% endfor %}
             </ul>
+
         </details>
+    </li>
+    {% endfor %}
+</ul>
+
+<h2 id="academic-service">Academic service</h2>
+
+<ul>
+    <li>Organizer and web chair of the <a href="https://rage-workshop.github.io/">RAGE Workshop</a>
+        since its <a href="https://rage-workshop.github.io/2022/">first edition in 2022</a></li>
+    <li>
+        Secondary reviewer for the following conferences and workshops:
+        DSD (2023), ISORC (2022), RTAS (2022), EMSOFT (2022, 2021), RTCSA (2022),
+        DAC (2021), WCFS (2021), ICCPS (2020), RTSS (2019), DETECT (2019)
+    </li>
+    <li>
+        Reviewer for international journals:
+        <ul>
+            <li><a href="https://www.sciencedirect.com/journal/microprocessors-and-microsystems">
+                Microprocessors and Microsystems: Embedded Hardware Design (MICPRO)</a></li>
+            <li><a href="https://www.springer.com/journal/11241/">
+                Real-Time Systems: The International Journal of Time-Critical Computing Systems (TIME)</a></li>
+            <li><a href="https://dl.acm.org/journal/tecs">
+                ACM Transactions on Embedded Computing Systems (TECS)</a></li>
+            <li><a href="https://www.sciencedirect.com/journal/journal-of-systems-architecture">
+                Journal of Systems Architecture: Embedded Software Design (JSA)</a></li>
+        </ul>
     </li>
 </ul>
 
 <h2 id="theses">Theses</h2>
 
 <p>
-    Both my Bachelor's degree and my Master's degree terminated with the 
-    dissertation of a thesis. My Master thesis was covered by a three-year-NDA 
-    agreement due to the involvement of an industrial company. Eventually, you 
-    will find it.
+    BSc, MSc and PhD terminated with the dissertation of a thesis. My Master thesis was covered by NDA agreement due to the involvement of an industrial company. Eventually, you will find it.
+    PDFs and university records are linked where available.
 </p>
 
 <ul class="tree-view">
     <li>List of theses</li>
-    {% assign year = "2023" %}
+    {% assign theses = pubs | where: "publication_type", "thesis" %}
+    {% assign thesis_years = theses | group_by_exp: "thesis", "thesis.date | date: '%Y'" %}
+    {% for year in thesis_years %}
     <li>
         <details open="">
-            <summary>{{ year }}</summary>
+            <summary>{{ year.name }}</summary>
             <ul>
-            {% for pub in pubs %}
-                {% if pub.publication_type == "thesis" %}
-                {% assign pub_year = pub.date | date: "%Y" %}
-                {% if year != pub_year %}
-                    {% assign year = pub_year %}
-            </ul>
-        </details>
-    </li>
-    <li>
-        <details open="">
-            <summary>{{ year }}</summary>
-            <ul>
-                {% endif %}
+            {% for pub in year.items %}
                 <li>
                     {{ pub.thesis }}<br>
-                    <b><a href="{{ pub.paper_link }}" target="_blank">{{ pub.title }}</a></b><br>
+                    <b>{{ pub.title | escape }}</b>
+                    {% if pub.paper_link %}
+                    [<a href="{{ pub.paper_link | relative_url }}" target="_blank" rel="noopener">PDF</a>]
+                    {% endif %}
+                    {% if pub.repository_link %}
+                    [<a href="{{ pub.repository_link | escape }}" target="_blank" rel="noopener">University record</a>]
+                    {% endif %}
+                    <br>
                     {{ pub.publication_name }}
                 </li>
-                {% endif %}
             {% endfor %}
             </ul>
         </details>
     </li>
+    {% endfor %}
 </ul>

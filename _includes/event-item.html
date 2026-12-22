@@ -1,0 +1,8 @@
+<li data-start="{{ event.start | date: '%Y-%m-%d' }}" data-end="{{ event.end | date: '%Y-%m-%d' }}">
+  <strong>{{ event.title | escape }}</strong>
+  <span class="event-location">{{ event.location | escape }}</span>
+  <span class="event-date"><time datetime="{{ event.start | date: '%Y-%m-%d' }}">{{ event.start | date: "%b %-d, %Y" }}</time>{% if event.end != event.start %} – <time datetime="{{ event.end | date: '%Y-%m-%d' }}">{{ event.end | date: "%b %-d, %Y" }}</time>{% endif %}</span>
+  {% if event.description %}<p>{{ event.description | escape }}</p>{% endif %}
+  {% if event.link %}<p><a href="{{ event.link | escape }}">Event website</a></p>{% endif %}
+  {% if event.image %}<p><img src="{{ event.image | relative_url }}" alt="{{ event.image_alt | escape }}" loading="lazy" style="max-width: 100%; height: auto;"></p>{% endif %}
+</li>

@@ -28,6 +28,8 @@
     {%- include desktop.html -%}
     {%- include footer.html -%}
 
+    <script>window.counterUrl = {{ "/counter.php" | relative_url | jsonify }};</script>
+    <script src="{{ "/assets/js/counter.js" | relative_url }}" defer></script>
   </body>
 
 </html>

@@ -5,9 +5,9 @@ title: Gabriele Serra's Webpage
 author: gabrieleserra
 email: gabriele_serra@hotmail.it
 description: >- # this means to ignore newlines until "baseurl:"
-  Research Engineer @ Accelerat, working on safety & security.
-  Affiliate Professional at Scuola Superiore Sant'Anna, Pisa, Italy.
-  Sometimes I write about low-level computer stuff!
+  Principal Software Engineer and co-founder at Accelerat, developing safety-critical
+  real-time technology and working with customers and partners worldwide.
+  Affiliate researcher at Scuola Superiore Sant'Anna with a PhD in embedded systems.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "" # the base hostname & protocol for your site, e.g. http://example.com
 facebook_username: gabri.serra
@@ -46,6 +46,7 @@ defaults:
       path: "collections/_publications"
     values:
       layout: "page"
+      style: "page"
       section: publications
   - scope:
       path: "collections/_publications/papers"
@@ -57,4 +58,4 @@ defaults:
       publication_type: "thesis"
 
 # Exclude from processing
-exclude: [README.md, Gemfile, Gemfile.lock, LICENSE]
+exclude: [README.md, Gemfile, Gemfile.lock, LICENSE, server]
